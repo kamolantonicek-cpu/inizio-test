@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Organické výsledky první stránky Googlu s exportem do JSON.">
+  <meta name="color-scheme" content="light">
+  <title>Google výsledky do JSON</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#query">Přejít k vyhledávání</a>
+  <main>
+    <h1>Google výsledky do JSON</h1>
+    <p class="description">První stránka Googlu bez reklam. Výsledky si můžete stáhnout jako JSON.</p>
+
+    <form id="search-form" aria-label="Vyhledávání na Googlu">
+      <label for="query">Hledaný výraz</label>
+      <div class="search-row">
+        <input id="query" name="query" type="text" placeholder="Například kavárny v Brně" maxlength="200" required autocomplete="off">
+        <button class="button" id="search-button" type="submit" disabled>
+          <span id="search-button-label">Vyhledat</span>
+          <span class="spinner" id="spinner" hidden aria-hidden="true"></span>
+        </button>
+      </div>
+    </form>
+
+    <p id="connection-notice" class="connection-notice" hidden>
+      Vyhledávání není připojené.
+      <button class="link-button" id="demo-button" type="button">Zobrazit ukázku</button>
+    </p>
+    <p id="error" class="error" role="alert" hidden></p>
+
+    <section class="results-section" id="results-section" aria-labelledby="results-heading" aria-busy="false" hidden>
+      <div class="results-heading">
+        <div>
+          <h2 id="results-heading">Výsledky</h2>
+          <p id="result-meta" class="result-meta"></p>
+        </div>
+        <form id="download-form" action="/api/export" method="post">
+          <input id="download-payload" name="export" type="hidden">
+          <button class="button button-secondary" id="download-button" type="submit" disabled>
+            <span id="download-label">Stáhnout JSON</span>
+          </button>
+        </form>
+      </div>
+      <p id="demo-warning" class="demo-warning" hidden>Ukázková data. Nejde o aktuální výsledky Googlu.</p>
+      <div class="empty-state" id="empty-state">
+        <h3 id="empty-title">Načítání výsledků…</h3>
+        <p id="empty-copy"></p>
+      </div>
+      <ol id="results" class="results-list" hidden></ol>
+    </section>
+    <p class="screen-reader-only" id="status" role="status" aria-live="polite"></p>
+  </main>
+  <noscript><p class="noscript">Pro vyhledávání je potřeba povolit JavaScript.</p></noscript>
+</body>
+</html>
