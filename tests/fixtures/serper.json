@@ -1,0 +1,10 @@
+{
+  "searchParameters": { "q": "české knihy", "gl": "cz", "hl": "cs", "page": 1 },
+  "organic": [
+    { "position": 1, "title": "České knihy", "link": "https://example.com/knihy", "snippet": "Knihy v češtině — ukázková odpověď poskytovatele." },
+    { "position": 2, "title": "Katalog knih", "link": "https://example.org/katalog", "snippet": "Přehled knih a autorů." }
+  ],
+  "ads": [{ "title": "PLACENÁ REKLAMA", "link": "https://ads.example.com/" }],
+  "knowledgeGraph": { "title": "Další modul stránky" },
+  "relatedSearches": [{ "query": "jiné knihy" }]
+}
